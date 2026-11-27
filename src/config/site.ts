@@ -9,7 +9,7 @@
  * Shivaan Tags is not GST registered.
  */
 
-const DEFAULT_SITE_URL = "https://shivaan-tags.vercel.app"
+const DEFAULT_SITE_URL = "https://shivaan-tags.netlify.app"
 
 const configuredUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").trim()
 
@@ -53,7 +53,7 @@ export const site = {
     paymentTerms: "[PAYMENT_TERMS]",
     shippingNote: "[SHIPPING_NOTE]",
     materials: "[MATERIALS]",
-    siteUrl: "https://shivaan-tags.vercel.app",
+    siteUrl: "https://shivaan-tags.netlify.app",
   },
 } as const
 

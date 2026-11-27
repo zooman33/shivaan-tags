@@ -42,7 +42,7 @@ Quantity is discussed on the order and is not published as a fixed figure.
 
 All of them live in `placeholders` inside `src/config/site.ts`.
 
-The public site URL defaults to `https://shivaan-tags.vercel.app`. Set `NEXT_PUBLIC_SITE_URL` to override it, including `https://`.
+The public site URL defaults to `https://shivaan-tags.netlify.app`. Set `NEXT_PUBLIC_SITE_URL` to override it, including `https://`.
 
 | Key | Current text | Replace with |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ Bracketed tokens are underlined on the site so they are obvious. Do not invent a
 
 The postal PIN code is omitted because it was not provided.
 
-JSON-LD includes the name, email, phone, street address, and the site URL. The URL is `https://shivaan-tags.vercel.app` unless `NEXT_PUBLIC_SITE_URL` overrides it. There is no product photograph in the markup.
+JSON-LD includes the name, email, phone, street address, and the site URL. The URL is `https://shivaan-tags.netlify.app` unless `NEXT_PUBLIC_SITE_URL` overrides it. There is no product photograph in the markup.
 
 ## Enquiry form
 
@@ -90,7 +90,7 @@ Copy `.env.example` to `.env.local` for local overrides. Restart the dev server 
 ## Deploy on Vercel
 
 1. Import the Git repository. Framework preset: Next.js. No install or build command overrides.
-2. Leave `NEXT_PUBLIC_SITE_URL` unset to use `https://shivaan-tags.vercel.app`, or set it when the live domain is different.
+2. Leave `NEXT_PUBLIC_SITE_URL` unset to use `https://shivaan-tags.netlify.app`, or set it when the live domain is different.
 3. Optionally set `NEXT_PUBLIC_FORM_ENDPOINT`.
 4. Deploy. Changing either variable requires a new deployment.
 
