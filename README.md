@@ -40,11 +40,12 @@ Quantity is discussed on the order and is not published as a fixed figure.
 
 ## Placeholders still to fill
 
-All of them live in `placeholders` inside `src/config/site.ts`, except the public site URL, which is an environment variable.
+All of them live in `placeholders` inside `src/config/site.ts`.
+
+The public site URL defaults to `https://shivaan-tags.vercel.app`. Set `NEXT_PUBLIC_SITE_URL` to override it, including `https://`.
 
 | Key | Current text | Replace with |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | unset, so canonicals and the sitemap use `https://example.com` | The live domain, including `https://` |
 | `leadTime` | `[LEAD_TIME]` | How long production takes after the quote is accepted |
 | `paymentTerms` | `[PAYMENT_TERMS]` | How you get paid |
 | `shippingNote` | `[SHIPPING_NOTE]` | How production lots are dispatched across India. Samples are already described as free and couriered |
@@ -54,7 +55,7 @@ Bracketed tokens are underlined on the site so they are obvious. Do not invent a
 
 The postal PIN code is omitted because it was not provided.
 
-JSON-LD includes the name, email, phone, and street address. The site URL is added only after `NEXT_PUBLIC_SITE_URL` is a real domain, so the business is not published against `example.com`. There is no product photograph in the markup.
+JSON-LD includes the name, email, phone, street address, and the site URL. The URL is `https://shivaan-tags.vercel.app` unless `NEXT_PUBLIC_SITE_URL` overrides it. There is no product photograph in the markup.
 
 ## Enquiry form
 
@@ -89,7 +90,7 @@ Copy `.env.example` to `.env.local` for local overrides. Restart the dev server 
 ## Deploy on Vercel
 
 1. Import the Git repository. Framework preset: Next.js. No install or build command overrides.
-2. Set `NEXT_PUBLIC_SITE_URL` to the production domain before the first public deploy.
+2. Leave `NEXT_PUBLIC_SITE_URL` unset to use `https://shivaan-tags.vercel.app`, or set it when the live domain is different.
 3. Optionally set `NEXT_PUBLIC_FORM_ENDPOINT`.
 4. Deploy. Changing either variable requires a new deployment.
 

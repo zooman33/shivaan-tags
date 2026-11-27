@@ -9,14 +9,16 @@
  * Shivaan Tags is not GST registered.
  */
 
+const DEFAULT_SITE_URL = "https://shivaan-tags.vercel.app"
+
 const configuredUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").trim()
 
 function resolveSiteUrl(value: string) {
-  if (!value) return "https://example.com"
+  const candidate = value || DEFAULT_SITE_URL
   try {
-    return new URL(value).href.replace(/\/$/, "")
+    return new URL(candidate).href.replace(/\/$/, "")
   } catch {
-    return "https://example.com"
+    return DEFAULT_SITE_URL
   }
 }
 
@@ -25,7 +27,7 @@ export const site = {
   description:
     "Shivaan Tags makes metal aglets in Mumbai to your exact size. Very competitive prices, free samples couriered to you, and a quote within 24 hours.",
   url: resolveSiteUrl(configuredUrl),
-  urlIsPlaceholder: !configuredUrl || resolveSiteUrl(configuredUrl) === "https://example.com",
+  urlIsPlaceholder: false,
   email: "rahulchandravanshi899@gmail.com",
   contactName: "Rahul Chandravanshi",
   contactRole: "Co-owner",
@@ -51,7 +53,7 @@ export const site = {
     paymentTerms: "[PAYMENT_TERMS]",
     shippingNote: "[SHIPPING_NOTE]",
     materials: "[MATERIALS]",
-    siteUrl: "https://example.com",
+    siteUrl: "https://shivaan-tags.vercel.app",
   },
 } as const
 
