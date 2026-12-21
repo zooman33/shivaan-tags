@@ -34,9 +34,25 @@ export default function ProductsPage() {
               className="grid gap-6 border-t border-line pt-8 md:grid-cols-[8rem_minmax(0,1fr)]"
             >
               <FinishSwatch id={finish.id} className="h-20 w-9" />
-              <div>
-                <h2 className="font-display text-3xl tracking-[-0.03em]">{finish.name}</h2>
-                <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">{finish.summary}</p>
+              <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_14rem] md:items-start">
+                <div>
+                  <h2 className="font-display text-3xl tracking-[-0.03em]">{finish.name}</h2>
+                  <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">{finish.summary}</p>
+                </div>
+                {finish.id !== "custom" && (
+                  <figure>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/showcase/finishes/${finish.id}.webp`}
+                      alt={`Render of a ${finish.name.toLowerCase()} finish metal aglet`}
+                      width={1000}
+                      height={1000}
+                      loading="lazy"
+                      className="aspect-square w-full bg-ink object-cover"
+                    />
+                    <figcaption className="mt-2 text-xs text-ink-soft">Render for illustration.</figcaption>
+                  </figure>
+                )}
               </div>
             </article>
           ))}

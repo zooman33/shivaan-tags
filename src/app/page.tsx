@@ -2,6 +2,7 @@ import Link from "next/link"
 import { AgletPlate } from "@/components/aglet-plate"
 import { FaqList } from "@/components/faq-list"
 import { FinishSwatch } from "@/components/finish-swatch"
+import { ProductShowcase } from "@/components/product-showcase"
 import { AgletCluster } from "@/components/illustrations"
 import { QuoteBand } from "@/components/quote-band"
 import { buttonVariants } from "@/components/ui/button"
@@ -81,6 +82,8 @@ export default function HomePage() {
         </div>
         <div className="scale-rule" aria-hidden="true" />
       </section>
+
+      <ProductShowcase />
 
       <section aria-label="Finishes" className="border-b border-line">
         <div className="mx-auto max-w-[1120px] px-5 md:px-8">
